@@ -17,6 +17,9 @@ public class MapEditor : StateMachineMB
     public IState StoppedState;
     public IState EditingState;
     public IState RunningState;
+    
+    //Public properties
+    public Action OnButtonClicked;
     // Debug
     public Vector2 MousePosition;
 
@@ -41,7 +44,7 @@ public class MapEditor : StateMachineMB
 
     public void OnClearMap()
     {
-        PathFinding.Instance.ClearMap();
+        Astar.Instance.ClearMap();
     }
     
     public void ToggleNodeWalkability(Vector2 worldPosition)

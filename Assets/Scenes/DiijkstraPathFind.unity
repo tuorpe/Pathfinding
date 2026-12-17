@@ -1346,6 +1346,57 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1788305713
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1788305716}
+  - component: {fileID: 1788305714}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1788305714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788305713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4a413460c4b27543ac758dc0351d1d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Audiomanager
+  buttonClickSound: {fileID: 8300000, guid: 73d70d0ad60a95f42887732b812c37cf, type: 3}
+  fringeTileSound: {fileID: 8300000, guid: eba04a91e0350574c957ef95cc468ca7, type: 3}
+  routeTileSound: {fileID: 8300000, guid: c1ff913c964a9b34fb5805d78caeb668, type: 3}
+  audioClipPoolSize: 5
+  maxSimultaneous: 5
+  minIntervalSameClip: 0.05
+  pitchvariation: 0.3
+--- !u!4 &1788305716
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788305713}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.9474, y: -0, z: 206755820}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1917063742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1355,31 +1406,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1917063744}
-  - component: {fileID: 1917063743}
+  - component: {fileID: 1917063745}
   m_Layer: 0
-  m_Name: PathFinding
+  m_Name: Astar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1917063743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1917063742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0029f56cdc82c7a499949064360c1de0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PathFinding
-  Width: 20
-  Height: 20
-  StartCoord: {x: 2, y: 2}
-  EndCoord: {x: 18, y: 18}
-  TilePrefab: {fileID: 7059810383607895468, guid: a266450a4a90a4e4d882dbcd23278cdb, type: 3}
 --- !u!4 &1917063744
 Transform:
   m_ObjectHideFlags: 0
@@ -1395,6 +1429,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1917063745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917063742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d749e93438e57f54bb52a22f033d6413, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Astar
+  width: 25
+  height: 25
+  startCoord: {x: 3, y: 2}
+  endCoord: {x: 23, y: 22}
+  tilePrefab: {fileID: 7059810383607895468, guid: a266450a4a90a4e4d882dbcd23278cdb, type: 3}
 --- !u!1 &2115415886
 GameObject:
   m_ObjectHideFlags: 0
@@ -1527,3 +1578,4 @@ SceneRoots:
   - {fileID: 488899578}
   - {fileID: 94515245}
   - {fileID: 739950708}
+  - {fileID: 1788305716}

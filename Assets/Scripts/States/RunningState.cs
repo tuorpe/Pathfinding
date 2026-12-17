@@ -20,10 +20,10 @@ namespace States
         {
             // Implementation for entering the running state
             _startButton.onClick.AddListener(OnStartButtonClicked);
-            _startButton.interactable = false;
+            //_startButton.interactable = false;
             _startButton.GetComponentInChildren<TMP_Text>().text = "Stop routing"; // Change button text to "Stop"
-            PathFinding.Instance.RouteCalculating += OnRouteCalculating;
-            PathFinding.Instance.StartPathFinding();
+            Astar.Instance.RouteCalculating += OnRouteCalculating;
+            Astar.Instance.StartPathFinding();
             Debug.Log("[RunningState] Entering Running State");
         }
 
@@ -40,7 +40,7 @@ namespace States
         public void Exit()
         {
             // Implementation for exiting the running state
-            PathFinding.Instance.RouteCalculating -= OnRouteCalculating;
+            Astar.Instance.RouteCalculating -= OnRouteCalculating;
             _startButton.interactable = true; // Enable the button
             _startButton.transform.GetComponentInChildren<TMP_Text>().text = "Start routing"; // Change button text back to "Start"
             _startButton.onClick.RemoveListener(OnStartButtonClicked);
@@ -51,6 +51,8 @@ namespace States
         {
             // Transition to the RunningState
             Debug.Log("[RunningState] Stop button clicked");
+            Astar.Instance.StopPathFinding();
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.ChangeState(_mapEditor.StoppedState);
         }
     

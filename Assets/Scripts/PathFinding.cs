@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Net;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -105,12 +106,46 @@ public class PathFinding : SingletonMonoBehaviour<PathFinding>
                 if (x == 1 && y == 1) 
                     continue; // Skip the center node
                 var neighborCoord = startCoord + new Vector2Int(x, y);
-                if (neighborCoord.x >= 0 && neighborCoord.x < Width && neighborCoord.y >= 0 && neighborCoord.y < Height)
+                if (neighborCoord.x < 0 || neighborCoord.x >= Width || neighborCoord.y < 0 ||
+                    neighborCoord.y >= Height) 
+                    continue;
+                if(!_mapGrid[neighborCoord.x, neighborCoord.y].IsWalkable)
+                    continue; // Skip non-walkable nodes
+                // Skip diagonal neighbors if both of the adjacent nodes are not walkable
+                // i.e. do not allow going through diagonal walls
+                var coord = new Vector2Int(x, y);
+                try
                 {
-                    if(!_mapGrid[neighborCoord.x, neighborCoord.y].IsWalkable)
-                        continue; // Skip non-walkable nodes
-                    neighbors.Add(_mapGrid[neighborCoord.x, neighborCoord.y]);
+                    switch (coord)
+                    {
+                        case { x: 0, y: 0 }: // Lower left
+                            if (!_mapGrid[neighborCoord.x + 1, neighborCoord.y].IsWalkable &&
+                                !_mapGrid[neighborCoord.x, neighborCoord.y + 1].IsWalkable)
+                                continue;
+                            break;
+                        case { x: 0, y: 2 }: // Upper left
+                            if (!_mapGrid[neighborCoord.x, neighborCoord.y -1].IsWalkable &&
+                                !_mapGrid[neighborCoord.x + 1, neighborCoord.y].IsWalkable)
+                                continue;
+                            break;
+                        case { x: 2, y: 0 }: // Lower right
+                            if (!_mapGrid[neighborCoord.x - 1, neighborCoord.y].IsWalkable &&
+                                !_mapGrid[neighborCoord.x, neighborCoord.y + 1].IsWalkable)
+                                continue;
+                            break;
+                        case { x: 2, y: 2 }: // Upper right
+                            if (!_mapGrid[neighborCoord.x - 1, neighborCoord.y].IsWalkable &&
+                                !_mapGrid[neighborCoord.x, neighborCoord.y - 1].IsWalkable)
+                                continue;
+                            break;
+
+                    }
                 }
+                catch (IndexOutOfRangeException)
+                {
+                    continue; // Skip if the adjacent nodes are out of bounds
+                }
+                neighbors.Add(_mapGrid[neighborCoord.x, neighborCoord.y]);
             }
         }
         return neighbors;

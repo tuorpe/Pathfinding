@@ -91,7 +91,7 @@ namespace States
                 }
                 _tileChanged = false; // Reset the tileChanged flag after processing the click
                 var coordinates = _currentTile.GetCoordinates();
-                PathFinding.Instance.SetWalkable(coordinates, _setTilesWalking == TileChangeMode.setWalkable);
+                Astar.Instance.SetWalkable(coordinates, _setTilesWalking == TileChangeMode.setWalkable);
             }
             else if (Mouse.current.leftButton.wasReleasedThisFrame)
             {
@@ -101,7 +101,7 @@ namespace States
                     if (_currentTile)
                     {
                         var coordinates = _currentTile.GetCoordinates();
-                        PathFinding.Instance.ToggleNodeWalkable(coordinates);
+                        Astar.Instance.ToggleNodeWalkable(coordinates);
                     }
                 }
             }
@@ -126,6 +126,7 @@ namespace States
         {
             // Transition to the RunningState
             Debug.Log("[EditingState] Start button clicked");
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.ChangeState(_mapEditor.RunningState);
         }
         
@@ -133,6 +134,7 @@ namespace States
         {
             // Clear the map or perform any necessary actions
             Debug.Log("[EditingState] Clear button clicked");
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.OnClearMap();
         }
         
@@ -140,6 +142,7 @@ namespace States
         {
             // Transition to the EditingState
             Debug.Log("[EditingState] Stop Editing button clicked");
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.ChangeState(_mapEditor.StoppedState);
         }
 

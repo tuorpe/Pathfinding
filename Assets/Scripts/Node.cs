@@ -4,6 +4,8 @@ public class Node
 {
     public Vector2Int Coord;
     public int Cost;
+    public int HeuristicCost; // For A* algorithm, if needed
+    public int TotalCost;
     public Vector2Int PrevCoord;
     public bool IsWalkable;
 

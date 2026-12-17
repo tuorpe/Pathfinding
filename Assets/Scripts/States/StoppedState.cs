@@ -50,6 +50,7 @@ namespace States
         {
             // Transition to the RunningState
             Debug.Log("[StoppedState] Start button clicked");
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.ChangeState(_mapEditor.RunningState);
         }
         
@@ -57,7 +58,7 @@ namespace States
         {
             // Clear the map or perform any necessary actions
             Debug.Log("[StoppedState] Clear button clicked");
-
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.OnClearMap();
         }
         
@@ -65,6 +66,7 @@ namespace States
         {
             // Transition to the EditingState
             Debug.Log("[StoppedState] Edit button clicked");
+            _mapEditor.OnButtonClicked?.Invoke();
             _mapEditor.ChangeState(_mapEditor.EditingState);
         }
     }
