@@ -1,3 +1,3 @@
 # Pathfinding
 
-Using Djikstra and in final commit an A*-algorithms to find shortes paths between two points in a grid. This is a project return for a school course
+Using Dijkstra's algorithm and, in the final commit, an A* algorithm to find shortest paths between two points in a grid. This is a project return for a school course
